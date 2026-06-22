@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top navigation bar with app title and search -->
+  <header class="app-header">
+    <div class="nav-container">
+      <h1 class="app-title">🌤 Weather App</h1>
+      <div class="search-form">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Enter city name..."
+          autocomplete="off"
+        />
+        <button id="search-btn" onclick="handleSearch()">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <!-- Error message (hidden by default) -->
+    <div id="error-message" class="error-card hidden">
+      <p id="error-text">City not found. Please try again.</p>
+    </div>
+
+    <!-- Loading message (hidden by default) -->
+    <div id="loading-state" class="loading-text hidden">Loading...</div>
+
+    <!-- Hero section: current weather (hidden until search) -->
+    <section id="hero-section" class="hero-card hidden">
+      <div id="weather-icon" class="hero-icon"></div>
+      <h2 id="city-name" class="hero-city"></h2>
+      <h1 id="temperature" class="hero-temp"></h1>
+      <p id="weather-description" class="hero-desc"></p>
+    </section>
+
+    <!-- Stats row: humidity, wind, UV index -->
+    <section id="stats-section" class="stats-grid hidden">
+      <div class="stat-column">
+        <span class="stat-label">Humidity</span>
+        <span id="humidity-value" class="stat-value"></span>
+      </div>
+      <div class="stat-column">
+        <span class="stat-label">Wind</span>
+        <span id="wind-value" class="stat-value"></span>
+      </div>
+      <div class="stat-column">
+        <span class="stat-label">UV Index</span>
+        <span id="uv-value" class="stat-value"></span>
+      </div>
+    </section>
+
+    <!-- 5-day forecast section -->
+    <section id="forecast-section" class="forecast-card hidden">
+      <h3 class="forecast-heading">5-DAY FORECAST</h3>
+      <div id="forecast-list" class="forecast-list"></div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
